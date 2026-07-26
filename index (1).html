@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Daily Byte | Newspaper Category Reader</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- My custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar navbar-expand-lg sticky-top" id="mainNavbar">
+    <div class="container">
+      <a class="navbar-brand" href="#top">
+        <i class="bi bi-newspaper"></i> The Daily Byte
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navMenu"
+        aria-controls="navMenu"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <!-- Category links (also act as filters) -->
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 nav-category-list">
+          <li class="nav-item">
+            <a class="nav-link active" href="#" data-category="general">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-category="business">Business</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-category="technology">Technology</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-category="sports">Sports</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-category="entertainment">Entertainment</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-category="health">Health</a>
+          </li>
+        </ul>
+
+        <!-- Dark mode toggle -->
+        <button class="btn btn-dark-toggle ms-lg-3" id="darkModeBtn" title="Toggle dark mode">
+          <i class="bi bi-moon-stars-fill" id="darkModeIcon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO SECTION ============ -->
+  <header class="hero" id="top">
+    <div class="container text-center">
+      <p class="hero-date" id="todayDate">Loading date...</p>
+      <h1 class="hero-title">Stay Informed,<br />One Headline at a Time.</h1>
+      <p class="hero-subtitle">
+        Browse the day's top stories across business, tech, sports, health and more —
+        all in one clean, distraction-free reader.
+      </p>
+
+      <!-- Search Bar -->
+      <form class="search-form" id="searchForm">
+        <div class="search-box mx-auto">
+          <i class="bi bi-search"></i>
+          <input
+            type="text"
+            id="searchInput"
+            class="form-control"
+            placeholder="Search news e.g. cricket, elections, AI..."
+            autocomplete="off"
+          />
+          <button class="btn btn-search" type="submit">Search</button>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <!-- ============ CATEGORY CARDS ============ -->
+  <section class="categories-section container">
+    <h2 class="section-heading">Browse by Category</h2>
+    <div class="row g-3 g-md-4" id="categoryCards">
+      <!-- Filled by JS, but static fallback below works without JS too -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="category-card" data-category="general">
+          <i class="bi bi-globe2"></i>
+          <p>General</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="category-card" data-category="business">
+          <i class="bi bi-graph-up-arrow"></i>
+          <p>Business</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="category-card" data-category="technology">
+          <i class="bi bi-cpu"></i>
+          <p>Technology</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="category-card" data-category="sports">
+          <i class="bi bi-trophy"></i>
+          <p>Sports</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="category-card" data-category="entertainment">
+          <i class="bi bi-film"></i>
+          <p>Entertainment</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="category-card" data-category="health">
+          <i class="bi bi-heart-pulse"></i>
+          <p>Health</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWS SECTION ============ -->
+  <section class="news-section container">
+    <div class="news-section-header">
+      <h2 class="section-heading mb-0" id="newsSectionTitle">Top Headlines</h2>
+      <span class="badge-count" id="resultCount"></span>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="text-center my-5" id="loadingSpinner">
+      <div class="spinner-border" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="mt-3 text-muted">Fetching the latest stories...</p>
+    </div>
+
+    <!-- Error message box -->
+    <div class="alert alert-warning d-none" id="errorBox" role="alert"></div>
+
+    <!-- News cards get injected here -->
+    <div class="row g-4" id="newsContainer"></div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-md-4">
+          <h5 class="footer-brand"><i class="bi bi-newspaper"></i> The Daily Byte</h5>
+          <p class="footer-text">
+            A simple newspaper-style category reader built as a college mini-project
+            using HTML, CSS, Bootstrap 5 and vanilla JavaScript.
+          </p>
+        </div>
+
+        <div class="col-md-4">
+          <h6 class="footer-heading">Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="#top">Home</a></li>
+            <li><a href="#categorySection">Categories</a></li>
+            <li><a href="#newsContainer">Latest News</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4">
+          <h6 class="footer-heading">About This Project</h6>
+          <p class="footer-text">
+            News is fetched live using the NewsAPI.org REST API. Built for
+            academic/learning purposes only.
+          </p>
+        </div>
+      </div>
+
+      <hr class="footer-divider" />
+      <p class="footer-bottom">
+        &copy; <span id="footerYear"></span> The Daily Byte — Made by
+        <i class="bi bi-heart-fill text-danger"></i> Bhavya Jain
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap Bundle JS (includes Popper) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+
+  <!-- My custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
